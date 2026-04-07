@@ -1,0 +1,101 @@
+<!-- study-plan.html - Study Plan Page with Filters -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manthan | Study Plan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo"><h2>मंथन <span>Coaching</span></h2></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="study-plan.html" class="active">Study Plan</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="notification.html">Notification</a></li>
+        <li><a href="current-affairs.html">Current Affairs</a></li>
+        <li><a href="history.html">History</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">📚 Study Plan</h1>
+    <!-- Category Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="academic">Academic</button>
+      <button class="filter-btn" data-filter="competitive">Competitive</button>
+      <button class="filter-btn" data-filter="video">Video Lectures</button>
+    </div>
+
+    <div class="study-grid" id="studyGrid">
+      <!-- Card 1 - Academic PDF -->
+      <div class="study-card" data-category="academic">
+        <img src="https://picsum.photos/id/20/400/200" alt="Math Notes" class="card-img">
+        <div class="card-body">
+          <h3>📖 Mathematics Complete Notes</h3>
+          <p>Comprehensive theory with solved examples for class 12 board exams.</p>
+          <a href="#" class="pdf-link" download><i class="fas fa-file-pdf"></i> Download PDF</a>
+          <div class="card-footer"><i class="fas fa-calendar-alt"></i> Updated: April 2025</div>
+        </div>
+      </div>
+      <!-- Card 2 - YouTube Video -->
+      <div class="study-card" data-category="video">
+        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Physics Demo" frameborder="0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <h3>🎥 Physics: Mechanics (Live Class)</h3>
+          <p>Learn Newton's laws & problem-solving tricks.</p>
+          <div class="card-footer"><i class="fab fa-youtube"></i> Recorded Session</div>
+        </div>
+      </div>
+      <!-- Card 3 - Competitive PDF -->
+      <div class="study-card" data-category="competitive">
+        <img src="https://picsum.photos/id/26/400/200" alt="Reasoning" class="card-img">
+        <div class="card-body">
+          <h3>🧠 Reasoning Ability (SSC/ Banking)</h3>
+          <p>1000+ puzzles & seating arrangement questions with solutions.</p>
+          <a href="#" class="pdf-link" download><i class="fas fa-file-pdf"></i> Download PDF</a>
+          <div class="card-footer"><i class="fas fa-star"></i> Bilingual</div>
+        </div>
+      </div>
+      <!-- Card 4 - Academic Text + Image -->
+      <div class="study-card" data-category="academic">
+        <img src="https://picsum.photos/id/12/400/200" alt="Chemistry" class="card-img">
+        <div class="card-body">
+          <h3>⚛️ Organic Chemistry Reactions</h3>
+          <p>Named reactions, mechanisms, and shortcuts for NEET/JEE.</p>
+          <a href="#" class="pdf-link" download><i class="fas fa-file-pdf"></i> Reaction Guide PDF</a>
+        </div>
+      </div>
+      <!-- Card 5 - Competitive Video -->
+      <div class="study-card" data-category="video competitive">
+        <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" title="English Grammar" frameborder="0" allowfullscreen></iframe></div>
+        <div class="card-body">
+          <h3>📝 English for Competitive Exams</h3>
+          <p>Full grammar bootcamp + vocabulary booster.</p>
+          <div class="card-footer"><i class="fab fa-youtube"></i> Free Webinar</div>
+        </div>
+      </div>
+      <!-- Card 6 - Monthly current affairs style -->
+      <div class="study-card" data-category="competitive academic">
+        <img src="https://picsum.photos/id/29/400/200" alt="Current Affairs" class="card-img">
+        <div class="card-body">
+          <h3>🌍 GK & Current Affairs Compilation</h3>
+          <p>March 2025 monthly digest: national & international events.</p>
+          <a href="#" class="pdf-link" download><i class="fas fa-file-pdf"></i> Download Monthly PDF</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="footer-bottom"><p>&copy; 2025 Manthan Coaching. All rights reserved.</p></div></footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
