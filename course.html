@@ -1,0 +1,535 @@
+<!-- course.html - New Course Page with Category Dropdown & Dynamic Content -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manthan | Courses - Complete Learning Path</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Course Page Additional Styles */
+    .course-hero {
+      background: linear-gradient(135deg, #0f2b3d, #1b4f72);
+      color: white;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    .course-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .course-wrapper {
+      display: flex;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    /* Sidebar Styles */
+    .course-sidebar {
+      width: 300px;
+      flex-shrink: 0;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+    .category-dropdown {
+      padding: 1.5rem;
+      border-bottom: 1px solid #eef2ff;
+    }
+    .category-dropdown label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #0f2b3d;
+    }
+    .category-select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: 0.3s;
+      background: white;
+    }
+    .category-select:focus {
+      outline: none;
+      border-color: #e67e22;
+    }
+    .subcategory-list {
+      padding: 1rem 1.5rem;
+    }
+    .subcategory-list h3 {
+      font-size: 0.9rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+    .subcategory-items {
+      list-style: none;
+    }
+    .subcategory-items li {
+      margin-bottom: 0.5rem;
+    }
+    .subcategory-items a {
+      display: block;
+      padding: 0.7rem 1rem;
+      color: #334155;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+    .subcategory-items a:hover {
+      background: #fef3e8;
+      color: #e67e22;
+      transform: translateX(5px);
+    }
+    .subcategory-items a.active-sub {
+      background: #e67e22;
+      color: white;
+    }
+    /* Content Area */
+    .course-content {
+      flex: 1;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      padding: 2rem;
+      min-height: 500px;
+    }
+    .content-header {
+      border-bottom: 2px solid #eef2ff;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .content-header h2 {
+      font-size: 1.8rem;
+      color: #0f2b3d;
+    }
+    .content-header p {
+      color: #64748b;
+      margin-top: 0.3rem;
+    }
+    .content-body {
+      line-height: 1.6;
+    }
+    .content-body h3 {
+      color: #e67e22;
+      margin: 1.5rem 0 0.8rem;
+    }
+    .content-body ul, .content-body ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .content-body li {
+      margin: 0.5rem 0;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .video-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .video-card iframe {
+      width: 100%;
+      height: 160px;
+      border-radius: 12px;
+    }
+    .pdf-resource {
+      background: #fef3e8;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      margin: 0.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-small {
+      background: #e67e22;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 768px) {
+      .course-wrapper {
+        flex-direction: column;
+      }
+      .course-sidebar {
+        width: 100%;
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar with Course Menu Added -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <h2>मंथन <span>Coaching</span></h2>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="study-plan.html">Study Plan</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="notification.html">Notification</a></li>
+        <li><a href="current-affairs.html">Current Affairs</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="course.html" class="active">Courses</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Course Hero -->
+  <section class="course-hero">
+    <h1><i class="fas fa-graduation-cap"></i> Our Courses</h1>
+    <p>Choose your category and start learning with expert-curated content</p>
+  </section>
+
+  <!-- Main Course Layout: Sidebar + Content -->
+  <div class="course-wrapper">
+    <!-- Left Sidebar with Dropdown & Subcategories -->
+    <aside class="course-sidebar">
+      <div class="category-dropdown">
+        <label><i class="fas fa-layer-group"></i> Select Category</label>
+        <select id="mainCategory" class="category-select">
+          <option value="academic">📚 Academic (Class 9-12)</option>
+          <option value="competitive">🏆 Competitive Exams (JEE/NEET/SSC)</option>
+          <option value="upsc">🇮🇳 UPSC Civil Services</option>
+          <option value="banking">🏦 Banking & Insurance</option>
+          <option value="railway">🚂 Railway Exams</option>
+        </select>
+      </div>
+      <div class="subcategory-list">
+        <h3><i class="fas fa-list-ul"></i> Topics / Subcategories</h3>
+        <ul class="subcategory-items" id="subcategoryList">
+          <!-- Dynamic subcategories will load here -->
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <main class="course-content" id="courseContent">
+      <div class="content-header">
+        <h2 id="contentTitle">Welcome to Manthan Courses</h2>
+        <p id="contentDesc">Select a category from the dropdown to explore detailed study materials</p>
+      </div>
+      <div class="content-body" id="contentBody">
+        <p>📖 Our courses are designed by experienced faculty to help you crack any exam with confidence.</p>
+        <ul>
+          <li>✅ Complete syllabus coverage</li>
+          <li>✅ Live interactive classes</li>
+          <li>✅ Recorded video lectures</li>
+          <li>✅ Downloadable PDF notes</li>
+          <li>✅ Weekly mock tests</li>
+        </ul>
+        <p>👉 Use the dropdown menu to select your desired category and click on any topic to view detailed content.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Manthan Coaching</h3>
+        <p>Empowering minds since 2025. Your success is our mission.</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="study-plan.html">Study Plan</a></li>
+          <li><a href="course.html">Courses</a></li>
+          <li><a href="download.html">Downloads</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="current-affairs.html">Current Affairs</a></li>
+          <li><a href="history.html">History Notes</a></li>
+          <li><a href="#">Sample Papers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-envelope"></i> support@manthan.com</p>
+        <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Manthan Coaching. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Complete Course Data with Categories, Subcategories, and Content
+    const courseData = {
+      academic: {
+        title: "📚 Academic Courses (Class 9-12)",
+        description: "CBSE / ICSE / State Board syllabus with NCERT based preparation",
+        subcategories: [
+          { id: "maths", name: "Mathematics", icon: "fas fa-calculator" },
+          { id: "physics", name: "Physics", icon: "fas fa-atom" },
+          { id: "chemistry", name: "Chemistry", icon: "fas fa-flask" },
+          { id: "biology", name: "Biology", icon: "fas fa-dna" },
+          { id: "english", name: "English", icon: "fas fa-language" }
+        ],
+        content: {
+          maths: {
+            title: "Mathematics - Complete Syllabus",
+            description: "Algebra, Calculus, Trigonometry & Coordinate Geometry",
+            body: `
+              <h3>📌 Course Highlights</h3>
+              <ul>
+                <li>NCERT Solutions for Class 9-12</li>
+                <li>150+ Video Lectures on Calculus & Algebra</li>
+                <li>Chapter-wise PDF Notes with Solved Examples</li>
+                <li>Weekly Practice Sets with Solutions</li>
+              </ul>
+              <h3>📺 Sample Video Lecture</h3>
+              <div class="video-grid">
+                <div class="video-card"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Calculus Basics" frameborder="0" allowfullscreen></iframe><p>Calculus Fundamentals</p></div>
+                <div class="video-card"><iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" title="Algebra" frameborder="0" allowfullscreen></iframe><p>Algebra Made Easy</p></div>
+              </div>
+              <h3>📥 Downloadable Resources</h3>
+              <div class="pdf-resource"><span><i class="fas fa-file-pdf"></i> Mathematics Formula Book</span><a href="#" class="btn-small">Download</a></div>
+              <div class="pdf-resource"><span><i class="fas fa-file-pdf"></i> Practice Questions Bank</span><a href="#" class="btn-small">Download</a></div>
+            `
+          },
+          physics: {
+            title: "Physics - Concept Mastery",
+            description: "Mechanics, Electrodynamics, Modern Physics & More",
+            body: `
+              <h3>🎯 What You'll Learn</h3>
+              <ul><li>Newton's Laws & Kinematics</li><li>Thermodynamics & Waves</li><li>Optics & Modern Physics</li></ul>
+              <h3>📺 Video Lectures</h3>
+              <div class="video-grid"><div class="video-card"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Physics" frameborder="0" allowfullscreen></iframe><p>Mechanics Lecture 1</p></div></div>
+              <div class="pdf-resource"><span>Physics Formula Sheet</span><a href="#" class="btn-small">Download</a></div>
+            `
+          },
+          chemistry: {
+            title: "Chemistry - Organic, Inorganic & Physical",
+            description: "Complete chemistry for boards and competitive exams",
+            body: `<h3>🧪 Course Modules</h3><ul><li>Periodic Table & Bonding</li><li>Thermochemistry & Equilibrium</li><li>Organic Reaction Mechanisms</li></ul><div class="pdf-resource"><span>Reaction Mechanism Notes</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          biology: {
+            title: "Biology - NEET Foundation",
+            description: "Botany & Zoology for Class 11-12",
+            body: `<h3>🌿 Syllabus Coverage</h3><ul><li>Cell Biology & Genetics</li><li>Human Physiology</li><li>Ecology & Environment</li></ul><div class="pdf-resource"><span>Biology NCERT Summary</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          english: {
+            title: "English Language & Literature",
+            description: "Grammar, Writing Skills & Literature",
+            body: `<h3>📖 Topics Included</h3><ul><li>Reading Comprehension</li><li>Creative Writing</li><li>Literature Analysis</li></ul><div class="pdf-resource"><span>English Grammar Handbook</span><a href="#" class="btn-small">Download</a></div>`
+          }
+        }
+      },
+      competitive: {
+        title: "🏆 Competitive Exams (JEE/NEET/SSC)",
+        description: "Crack engineering, medical & government exams",
+        subcategories: [
+          { id: "jee", name: "JEE Main & Advanced", icon: "fas fa-microchip" },
+          { id: "neet", name: "NEET (Medical)", icon: "fas fa-heartbeat" },
+          { id: "ssc", name: "SSC CGL/CHSL", icon: "fas fa-chart-line" }
+        ],
+        content: {
+          jee: {
+            title: "JEE Preparation 2025-26",
+            description: "Physics, Chemistry, Mathematics with PYQs",
+            body: `<h3>📌 JEE Study Plan</h3><ul><li>200+ Hours Recorded Lectures</li><li>Chapter-wise DPPs</li><li>Previous 10 Year Papers Solved</li></ul><div class="video-grid"><div class="video-card"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="JEE" frameborder="0" allowfullscreen></iframe><p>JEE Strategy Session</p></div></div><div class="pdf-resource"><span>JEE Formula Book</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          neet: {
+            title: "NEET UG Complete Course",
+            description: "Biology, Physics, Chemistry for NEET",
+            body: `<h3>🩺 NEET Curriculum</h3><ul><li>NCERT Based Lectures</li><li>Mock Tests with AI Analysis</li><li>Doubt Clearing Sessions</li></ul><div class="pdf-resource"><span>NEET Biology Notes</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          ssc: {
+            title: "SSC CGL / CHSL / CPO",
+            description: "Quant, Reasoning, English, GK",
+            body: `<h3>📊 SSC Preparation</h3><ul><li>Quantitative Aptitude Shortcuts</li><li>Reasoning Mastery</li><li>Current Affairs for SSC</li></ul><div class="pdf-resource"><span>SSC Previous Year Papers</span><a href="#" class="btn-small">Download</a></div>`
+          }
+        }
+      },
+      upsc: {
+        title: "🇮🇳 UPSC Civil Services (IAS/IPS/IFS)",
+        description: "Prelims + Mains + Interview Guidance",
+        subcategories: [
+          { id: "prelims", name: "Prelims GS + CSAT", icon: "fas fa-file-alt" },
+          { id: "mains", name: "Mains GS Papers", icon: "fas fa-book" },
+          { id: "optional", name: "Optional Subjects", icon: "fas fa-star" }
+        ],
+        content: {
+          prelims: {
+            title: "UPSC Prelims 2025",
+            description: "General Studies & CSAT Preparation",
+            body: `<h3>📚 Prelims Coverage</h3><ul><li>History, Geography, Polity, Economy</li><li>Science & Technology</li><li>Environment & Ecology</li></ul><div class="pdf-resource"><span>Prelims Short Notes</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          mains: {
+            title: "UPSC Mains Answer Writing",
+            description: "GS 1-4 with Ethics Case Studies",
+            body: `<h3>✍️ Mains Preparation</h3><ul><li>Essay Writing Techniques</li><li>GS Paper-wise Materials</li><li>Ethics Case Studies</li></ul><div class="pdf-resource"><span>Mains Solved Papers</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          optional: {
+            title: "Optional Subjects (Sociology, PSIR, Geography)",
+            description: "Choose your optional for high scores",
+            body: `<h3>📖 Optional Guidance</h3><ul><li>Syllabus Coverage</li><li>Topper Copies Analysis</li><li>Answer Writing Practice</li></ul><div class="pdf-resource"><span>Optional Notes Sample</span><a href="#" class="btn-small">Download</a></div>`
+          }
+        }
+      },
+      banking: {
+        title: "🏦 Banking & Insurance (IBPS/SBI/RBI)",
+        description: "Complete preparation for PO & Clerk",
+        subcategories: [
+          { id: "quant", name: "Quantitative Aptitude", icon: "fas fa-chart-bar" },
+          { id: "reasoning", name: "Reasoning Ability", icon: "fas fa-brain" },
+          { id: "english_bank", name: "English for Banking", icon: "fas fa-spell-check" }
+        ],
+        content: {
+          quant: {
+            title: "Quantitative Aptitude",
+            description: "Data Interpretation, Arithmetic, Algebra",
+            body: `<h3>📊 Topics</h3><ul><li>Simplification & Approximation</li><li>Profit-Loss, SI-CI</li><li>Data Sufficiency</li></ul><div class="pdf-resource"><span>Quant Formula Book</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          reasoning: {
+            title: "Reasoning Ability",
+            description: "Puzzles, Seating Arrangement, Logical Reasoning",
+            body: `<h3>🧩 Reasoning Modules</h3><ul><li>Blood Relations</li><li>Syllogism & Inequality</li><li>Machine Input Output</li></ul><div class="pdf-resource"><span>Reasoning Practice Set</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          english_bank: {
+            title: "English Language",
+            description: "Reading Comprehension, Cloze Test, Grammar",
+            body: `<h3>📝 English for Bank Exams</h3><ul><li>Vocabulary Builder</li><li>Error Spotting</li><li>Para-jumbles</li></ul><div class="pdf-resource"><span>English Rules PDF</span><a href="#" class="btn-small">Download</a></div>`
+          }
+        }
+      },
+      railway: {
+        title: "🚂 Railway Exams (RRB NTPC, Group D, ALP)",
+        description: "Complete syllabus for railway recruitment",
+        subcategories: [
+          { id: "maths_rly", name: "Mathematics", icon: "fas fa-calculator" },
+          { id: "gk_rly", name: "General Awareness", icon: "fas fa-globe" },
+          { id: "science_rly", name: "General Science", icon: "fas fa-microscope" }
+        ],
+        content: {
+          maths_rly: {
+            title: "Railway Mathematics",
+            description: "Arithmetic & Advanced Maths",
+            body: `<h3>🔢 Syllabus</h3><ul><li>Number System, LCM-HCF</li><li>Time & Work, Speed & Distance</li><li>Algebra & Geometry</li></ul><div class="pdf-resource"><span>Railway Maths Notes</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          gk_rly: {
+            title: "General Awareness",
+            description: "Current Affairs & Static GK",
+            body: `<h3>🌍 GK Coverage</h3><ul><li>Indian History & Polity</li><li>Geography & Economics</li><li>Latest Current Affairs</li></ul><div class="pdf-resource"><span>GK Compendium</span><a href="#" class="btn-small">Download</a></div>`
+          },
+          science_rly: {
+            title: "General Science",
+            description: "Physics, Chemistry, Biology basics",
+            body: `<h3>🔬 Science for RRB</h3><ul><li>Physics Laws & Applications</li><li>Chemistry in Daily Life</li><li>Biology Human Body</li></ul><div class="pdf-resource"><span>Science Notes PDF</span><a href="#" class="btn-small">Download</a></div>`
+          }
+        }
+      }
+    };
+
+    // DOM Elements
+    const categorySelect = document.getElementById('mainCategory');
+    const subcategoryList = document.getElementById('subcategoryList');
+    const contentTitle = document.getElementById('contentTitle');
+    const contentDesc = document.getElementById('contentDesc');
+    const contentBody = document.getElementById('contentBody');
+
+    let currentCategory = 'academic';
+    let currentSubId = null;
+
+    // Function to render subcategories based on selected category
+    function renderSubcategories(categoryId) {
+      const category = courseData[categoryId];
+      if (!category) return;
+      
+      let html = '';
+      category.subcategories.forEach((sub, index) => {
+        html += `<li><a href="#" data-sub-id="${sub.id}" class="subcategory-link ${index === 0 ? 'active-sub' : ''}">
+          <i class="${sub.icon}"></i> ${sub.name}
+        </a></li>`;
+      });
+      subcategoryList.innerHTML = html;
+      
+      // Set default subcategory (first one)
+      const defaultSub = category.subcategories[0];
+      if (defaultSub) {
+        currentSubId = defaultSub.id;
+        loadContent(categoryId, currentSubId);
+      }
+      
+      // Add click event listeners to subcategory links
+      document.querySelectorAll('.subcategory-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const subId = link.getAttribute('data-sub-id');
+          currentSubId = subId;
+          // Update active class
+          document.querySelectorAll('.subcategory-link').forEach(l => l.classList.remove('active-sub'));
+          link.classList.add('active-sub');
+          loadContent(categoryId, subId);
+        });
+      });
+    }
+
+    // Function to load content for selected category and subcategory
+    function loadContent(categoryId, subId) {
+      const category = courseData[categoryId];
+      const subContent = category.content[subId];
+      
+      if (subContent) {
+        contentTitle.innerHTML = `<i class="fas fa-book-open"></i> ${subContent.title}`;
+        contentDesc.textContent = subContent.description;
+        contentBody.innerHTML = subContent.body;
+      } else {
+        contentTitle.innerHTML = category.title;
+        contentDesc.textContent = category.description;
+        contentBody.innerHTML = `<p>Select a topic from the sidebar to view detailed content.</p>`;
+      }
+    }
+
+    // Handle category dropdown change
+    categorySelect.addEventListener('change', (e) => {
+      currentCategory = e.target.value;
+      renderSubcategories(currentCategory);
+    });
+
+    // Initialize with default category (Academic)
+    renderSubcategories('academic');
+
+    // Also update navbar active state for courses
+    // Smooth scroll and navbar toggle handled in main script.js
+  </script>
+</body>
+</html>
